@@ -1,0 +1,31 @@
+<div class="container">
+    <h2>Listado de Pokémons</h2>
+    
+    @if (loading) {
+    <div class="spinner-container"><mat-spinner></mat-spinner></div>
+    } @else {
+    <div class="pokemon-grid">
+        @for (poke of pokemons; track poke.id) {
+        <mat-card class="poke-card" (click)="openDetails(poke.id!)">
+            <mat-card-header>
+            <mat-card-title>{{ poke.name | titlecase }}</mat-card-title>
+            </mat-card-header>
+            <img mat-card-image [src]="poke.image" [alt]="poke.name">
+            <mat-card-actions>
+            <button mat-raised-button color="primary" 
+                    (click)="$event.stopPropagation(); addToFavorites(poke)">
+                Favorito
+            </button>
+            </mat-card-actions>
+        </mat-card>
+        }
+    </div>
+    }
+    
+    <mat-paginator 
+    [length]="totalPokemons"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="[10, 20, 50]"
+    (page)="onPageChange($event)">
+    </mat-paginator>
+</div>

@@ -1,0 +1,28 @@
+<h2 mat-dialog-title>Editar Alias</h2>
+@if (form) {
+    <mat-dialog-content [formGroup]="form">
+    <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nuevo Alias</mat-label>
+        <input matInput formControlName="alias">
+        
+        @if (form.get('alias')?.hasError('required')) {
+        <mat-error>El alias es requerido</mat-error>
+        }
+        @if (form.get('alias')?.hasError('minlength')) {
+        <mat-error>Mínimo 3 caracteres</mat-error>
+        }
+        @if (form.get('alias')?.hasError('pattern')) {
+        <mat-error>No se permiten caracteres especiales</mat-error>
+        }
+        @if (form.get('alias')?.hasError('aliasTaken')) {
+        <mat-error>Este alias ya está en uso</mat-error>
+        }
+    </mat-form-field>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Cancelar</button>
+    <button mat-raised-button color="primary" 
+            [disabled]="form.invalid" 
+            (click)="save()">Guardar</button>
+    </mat-dialog-actions>
+}

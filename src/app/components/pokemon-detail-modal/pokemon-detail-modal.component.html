@@ -1,0 +1,96 @@
+<div class="modal-header">
+  <h2 mat-dialog-title class="title">
+    {{ pokemon?.name | titlecase }} 
+    <span class="poke-id">#{{ pokemon?.id | number:'3.0-0' }}</span>
+  </h2>
+  <button mat-icon-button mat-dialog-close>
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<mat-dialog-content class="content">
+  @if (!pokemon) {
+    <div class="loading">
+      <p>Cargando datos del Pokémon...</p>
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    </div>
+  } @else {
+    
+    <div class="top-section">
+      <div class="image-container">
+        <img [src]="pokemon?.sprites?.other?.['official-artwork']?.front_default || pokemon?.sprites?.front_default" 
+             [alt]="pokemon?.name">
+      </div>
+      
+      <div class="basic-info">
+        <mat-chip-set aria-label="Tipos">
+          @for (t of pokemon?.types; track t.type.name) {
+            <mat-chip class="type-chip {{t.type.name}}">
+              {{ t.type.name | titlecase }}
+            </mat-chip>
+          }
+        </mat-chip-set>
+
+        <div class="measures">
+          <div class="measure-item">
+            <mat-icon>height</mat-icon>
+            <span>{{ (pokemon!.height / 10) }} m</span>
+            <small>Altura</small>
+          </div>
+          <div class="measure-item">
+            <mat-icon>monitor_weight</mat-icon>
+            <span>{{ (pokemon!.weight / 10) }} kg</span>
+            <small>Peso</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <mat-tab-group dynamicHeight>
+      
+      <mat-tab label="Estadísticas">
+        <div class="stats-container">
+          @for (stat of pokemon?.stats; track stat.stat.name) {
+            <div class="stat-row">
+              <span class="stat-name">{{ formatStat(stat.stat.name) }}</span>
+              <span class="stat-value">{{ stat.base_stat }}</span>
+              <mat-progress-bar 
+                mode="determinate" 
+                [value]="(stat.base_stat / 255) * 100"
+                [class]="getStatClass(stat.base_stat)">
+              </mat-progress-bar>
+            </div>
+          }
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Perfil">
+        <div class="profile-grid">
+          <div class="profile-item">
+            <strong>Experiencia Base:</strong> {{ pokemon?.base_experience }} xp
+          </div>
+          <div class="profile-item">
+            <strong>Habilidades:</strong>
+            <ul>
+              @for (abi of pokemon?.abilities; track abi.ability.name) {
+                <li>{{ abi.ability.name | titlecase }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Sprites">
+        <div class="sprites-row">
+          <img [src]="pokemon?.sprites?.front_default" alt="Front">
+          <img [src]="pokemon?.sprites?.back_default" alt="Back">
+        </div>
+      </mat-tab>
+
+    </mat-tab-group>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cerrar</button>
+</mat-dialog-actions>
